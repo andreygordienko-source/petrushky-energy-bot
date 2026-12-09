@@ -1,1 +1,13 @@
+name: Petrushky Energy Bot
+
+on: [workflow_dispatch]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Test Telegram
+        env:
+          TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: curl --fail --silent --show-error "https://api.telegram.org/bot${TOKEN}/getMe"
 
